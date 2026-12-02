@@ -215,3 +215,7 @@ Licence: poznámka Amstradu doslova, MinZX (David Crespo Tascón, MIT), Z80.js (
 ## 13:43 — oprava: obrazovka na šířku
 
 Operátor upozornil, že obrazovka ZX Spectra nesmí být na výšku. Rastr se kreslil 1 : 1 jako 224 T × 312 řádků. Oprava: rastr se dál počítá v souřadnicích snímku mimo obrazovku, zobrazí se jen viditelná část (176 T = levý okraj 24 + papír 128 + pravý okraj 24; řádky 16–311) s 1 T = 2 body → 352 × 296, zobrazeno v poměru 4 : 3. Ověřeno v prohlížeči (přechod pilot → data). Měl jsem si toho všimnout sám při kontrole snímku.
+
+## 13:54 — zveřejněno
+
+Na pokyn operátora pushnuto do aixp-cz/tape-formats (main) a aktualizován záznam na aixp.cz. Ověřeno naživo: laborator.html 200, ROM na serveru 16384 B, CRC32 0xddee531f (i verze v base64 v rom48.js), odkaz na laboratoř v záhlaví živé stránky, nový popis na titulní stránce aixp.cz, Pages built, HTTPS vynucené.
