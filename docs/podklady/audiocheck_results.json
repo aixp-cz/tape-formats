@@ -1,0 +1,683 @@
+{
+ "fs": 44100,
+ "payload": 64,
+ "trials": 20,
+ "bps": {
+  "ZX": 1357,
+  "Apple2": 1325,
+  "MSX1200": 873,
+  "C64": 443,
+  "KCS300": 218
+ },
+ "sanity_fc8k_nonoise": {
+  "ZX": 1.0,
+  "Apple2": 1.0,
+  "C64": 1.0,
+  "MSX1200": 1.0,
+  "KCS300": 1.0
+ },
+ "C_inverted_fc6k_snr30": {
+  "ZX": 1.0,
+  "Apple2": 1.0,
+  "C64": 1.0,
+  "MSX1200": 1.0,
+  "KCS300": 1.0
+ },
+ "C_normal_fc6k_snr30": {
+  "ZX": 1.0,
+  "Apple2": 1.0,
+  "C64": 1.0,
+  "MSX1200": 1.0,
+  "KCS300": 1.0
+ },
+ "A_snr_sweep_fc6k": {
+  "30": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "27": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "24": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "21": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "18": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "15": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "12": {
+   "ZX": 0.2,
+   "Apple2": 0.3,
+   "C64": 0.35,
+   "MSX1200": 0.0,
+   "KCS300": 1.0
+  },
+  "9": {
+   "ZX": 0.0,
+   "Apple2": 0.0,
+   "C64": 0.0,
+   "MSX1200": 0.0,
+   "KCS300": 0.95
+  },
+  "6": {
+   "ZX": 0.0,
+   "Apple2": 0.0,
+   "C64": 0.0,
+   "MSX1200": 0.0,
+   "KCS300": 0.0
+  },
+  "3": {
+   "ZX": 0.0,
+   "Apple2": 0.0,
+   "C64": 0.0,
+   "MSX1200": 0.0,
+   "KCS300": 0.0
+  },
+  "0": {
+   "ZX": 0.0,
+   "Apple2": 0.0,
+   "C64": 0.0,
+   "MSX1200": 0.0,
+   "KCS300": 0.0
+  }
+ },
+ "A_snr_at_50pct": {
+  "ZX": 15,
+  "Apple2": 15,
+  "C64": 15,
+  "MSX1200": 15,
+  "KCS300": 9
+ },
+ "B_bw_sweep_snr20": {
+  "1500": {
+   "ZX": 0.0,
+   "Apple2": 0.1,
+   "C64": 0.75,
+   "MSX1200": 0.6,
+   "KCS300": 1.0
+  },
+  "2000": {
+   "ZX": 0.55,
+   "Apple2": 0.6,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "3000": {
+   "ZX": 0.95,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "4000": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "6000": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  },
+  "10000": {
+   "ZX": 1.0,
+   "Apple2": 1.0,
+   "C64": 1.0,
+   "MSX1200": 1.0,
+   "KCS300": 1.0
+  }
+ },
+ "elapsed_s": 14.873160123825073,
+ "D1_failure_modes": {
+  "snr12_fc6000": {
+   "ZX": {
+    "success": 0.05,
+    "n_fail": 19,
+    "fail_header_broken": 14,
+    "fail_data_broken": 16,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 144.6,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 145.05,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 1842,
+    "rms_err_us_all": 9.13,
+    "rms_err_us_fail": 9.13,
+    "mean_offset_us": 0.96,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "Apple2": {
+    "success": 0.15,
+    "n_fail": 17,
+    "fail_header_broken": 10,
+    "fail_data_broken": 14,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 141.6,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 142.76,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 1442,
+    "rms_err_us_all": 9.14,
+    "rms_err_us_fail": 9.13,
+    "mean_offset_us": 1.79,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "C64": {
+    "success": 0.3,
+    "n_fail": 14,
+    "fail_header_broken": 2,
+    "fail_data_broken": 13,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 145.05,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 149.36,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 5920,
+    "rms_err_us_all": 8.68,
+    "rms_err_us_fail": 8.67,
+    "mean_offset_us": -0.37,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "MSX1200": {
+    "success": 0.1,
+    "n_fail": 18,
+    "fail_header_broken": 0,
+    "fail_data_broken": 18,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 147.25,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 147.17,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 4586,
+    "rms_err_us_all": 8.85,
+    "rms_err_us_fail": 8.84,
+    "mean_offset_us": -0.87,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "KCS300": {
+    "success": 1.0,
+    "n_fail": 0,
+    "fail_header_broken": 0,
+    "fail_data_broken": 0,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 155.6,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": null,
+    "mean_missed_fail": null,
+    "n_clean_edges": 11144,
+    "rms_err_us_all": 8.93,
+    "rms_err_us_fail": null,
+    "mean_offset_us": -0.4,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   }
+  },
+  "snr20_fc1500": {
+   "ZX": {
+    "success": 0.0,
+    "n_fail": 20,
+    "fail_header_broken": 11,
+    "fail_data_broken": 18,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 78.6,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 78.6,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 1842,
+    "rms_err_us_all": 13.55,
+    "rms_err_us_fail": 13.55,
+    "mean_offset_us": 7.7,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "Apple2": {
+    "success": 0.05,
+    "n_fail": 19,
+    "fail_header_broken": 8,
+    "fail_data_broken": 17,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 76.0,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 75.21,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 1442,
+    "rms_err_us_all": 14.03,
+    "rms_err_us_fail": 14.05,
+    "mean_offset_us": 11.18,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "C64": {
+    "success": 0.9,
+    "n_fail": 2,
+    "fail_header_broken": 2,
+    "fail_data_broken": 2,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 593.4,
+    "mean_missed_all": 533.3,
+    "mean_spurious_fail": 611.5,
+    "mean_missed_fail": 540.5,
+    "n_clean_edges": 5920,
+    "rms_err_us_all": 39.28,
+    "rms_err_us_fail": 39.46,
+    "mean_offset_us": -25.92,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "MSX1200": {
+    "success": 0.7,
+    "n_fail": 6,
+    "fail_header_broken": 0,
+    "fail_data_broken": 6,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 701.8,
+    "mean_missed_all": 641.0,
+    "mean_spurious_fail": 702.33,
+    "mean_missed_fail": 640.0,
+    "n_clean_edges": 4586,
+    "rms_err_us_all": 10.85,
+    "rms_err_us_fail": 10.89,
+    "mean_offset_us": 0.77,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "KCS300": {
+    "success": 1.0,
+    "n_fail": 0,
+    "fail_header_broken": 0,
+    "fail_data_broken": 0,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 2639.0,
+    "mean_missed_all": 2561.0,
+    "mean_spurious_fail": null,
+    "mean_missed_fail": null,
+    "n_clean_edges": 11144,
+    "rms_err_us_all": 11.19,
+    "rms_err_us_fail": null,
+    "mean_offset_us": 0.57,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   }
+  },
+  "snr20_fc2000": {
+   "ZX": {
+    "success": 0.45,
+    "n_fail": 11,
+    "fail_header_broken": 2,
+    "fail_data_broken": 10,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 73.2,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 76.09,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 1842,
+    "rms_err_us_all": 12.2,
+    "rms_err_us_fail": 12.2,
+    "mean_offset_us": 6.02,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "Apple2": {
+    "success": 0.6,
+    "n_fail": 8,
+    "fail_header_broken": 4,
+    "fail_data_broken": 5,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 75.65,
+    "mean_missed_all": 0.0,
+    "mean_spurious_fail": 81.5,
+    "mean_missed_fail": 0.0,
+    "n_clean_edges": 1442,
+    "rms_err_us_all": 12.65,
+    "rms_err_us_fail": 12.63,
+    "mean_offset_us": 8.56,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "C64": {
+    "success": 0.95,
+    "n_fail": 1,
+    "fail_header_broken": 0,
+    "fail_data_broken": 1,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 1120.9,
+    "mean_missed_all": 1055.15,
+    "mean_spurious_fail": 1122.0,
+    "mean_missed_fail": 1060.0,
+    "n_clean_edges": 5920,
+    "rms_err_us_all": 40.24,
+    "rms_err_us_fail": 40.29,
+    "mean_offset_us": -28.47,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "MSX1200": {
+    "success": 0.9,
+    "n_fail": 2,
+    "fail_header_broken": 0,
+    "fail_data_broken": 2,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 707.2,
+    "mean_missed_all": 639.55,
+    "mean_spurious_fail": 709.5,
+    "mean_missed_fail": 630.0,
+    "n_clean_edges": 4586,
+    "rms_err_us_all": 9.56,
+    "rms_err_us_fail": 9.38,
+    "mean_offset_us": -11.2,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   },
+   "KCS300": {
+    "success": 1.0,
+    "n_fail": 0,
+    "fail_header_broken": 0,
+    "fail_data_broken": 0,
+    "fail_neither_alone": 0,
+    "mean_spurious_all": 2617.95,
+    "mean_missed_all": 2548.8,
+    "mean_spurious_fail": null,
+    "mean_missed_fail": null,
+    "n_clean_edges": 11144,
+    "rms_err_us_all": 11.13,
+    "rms_err_us_fail": null,
+    "mean_offset_us": -10.96,
+    "delay_removed_note": "group delay (median of first 200 edges) removed before matching"
+   }
+  }
+ },
+ "D2_noise_before_lpf_fc6k": {
+  "sweep": {
+   "30": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "27": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "24": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "21": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "18": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "15": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "12": {
+    "ZX": 0.8,
+    "Apple2": 0.5,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "9": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.55
+   },
+   "6": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   },
+   "3": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   },
+   "0": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   }
+  },
+  "snr_50pct_interp": {
+   "ZX": 10.9,
+   "Apple2": 12.0,
+   "C64": 10.5,
+   "MSX1200": 10.5,
+   "KCS300": 8.7
+  }
+ },
+ "D2_noise_before_lpf_fc3k": {
+  "sweep": {
+   "30": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "27": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "24": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "21": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "18": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "15": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "12": {
+    "ZX": 1.0,
+    "Apple2": 0.95,
+    "C64": 1.0,
+    "MSX1200": 0.9,
+    "KCS300": 1.0
+   },
+   "9": {
+    "ZX": 0.0,
+    "Apple2": 0.1,
+    "C64": 0.4,
+    "MSX1200": 0.0,
+    "KCS300": 0.05
+   },
+   "6": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   },
+   "3": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   },
+   "0": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   }
+  },
+  "snr_50pct_interp": {
+   "ZX": 10.5,
+   "Apple2": 10.4,
+   "C64": 9.5,
+   "MSX1200": 10.7,
+   "KCS300": 10.4
+  }
+ },
+ "D3_hyst0.2_fc6k": {
+  "sweep": {
+   "30": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "27": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "24": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "21": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "18": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "15": {
+    "ZX": 1.0,
+    "Apple2": 1.0,
+    "C64": 1.0,
+    "MSX1200": 1.0,
+    "KCS300": 1.0
+   },
+   "12": {
+    "ZX": 0.85,
+    "Apple2": 0.9,
+    "C64": 1.0,
+    "MSX1200": 0.85,
+    "KCS300": 1.0
+   },
+   "9": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.05,
+    "KCS300": 1.0
+   },
+   "6": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.15
+   },
+   "3": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   },
+   "0": {
+    "ZX": 0.0,
+    "Apple2": 0.0,
+    "C64": 0.0,
+    "MSX1200": 0.0,
+    "KCS300": 0.0
+   }
+  },
+  "snr_50pct_interp": {
+   "ZX": 10.8,
+   "Apple2": 10.7,
+   "C64": 10.5,
+   "MSX1200": 10.7,
+   "KCS300": 7.2
+  }
+ },
+ "A_snr_50pct_interp_baseline": {
+  "ZX": 13.1,
+  "Apple2": 12.9,
+  "C64": 12.7,
+  "MSX1200": 13.5,
+  "KCS300": 7.6
+ }
+}

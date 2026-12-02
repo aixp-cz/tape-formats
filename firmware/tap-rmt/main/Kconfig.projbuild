@@ -1,0 +1,22 @@
+menu "TAP player (RMT)"
+
+    config TAP_GPIO
+        int "Output GPIO (to Spectrum EAR via divider)"
+        default 4
+        range 0 33
+
+    config TAP_TURBO_PERCENT
+        int "Speed percentage (100 = stock ROM timing)"
+        default 100
+        range 25 400
+        help
+            Scales all pulse lengths (pilot, sync, bits) by 100/percent.
+            Stock ZX Spectrum ROM loader only accepts 100. Other values
+            need a matching custom loader. The inter-block pause is NOT scaled.
+
+    config TAP_PAUSE_MS
+        int "Pause between blocks (ms)"
+        default 1000
+        range 0 10000
+
+endmenu
