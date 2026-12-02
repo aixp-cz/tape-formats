@@ -147,3 +147,71 @@ Končím dřív než v 12:51. Další smysluplné kroky (běh na skutečném ESP
 ## 12:31 — /popularizuj: audit stránky
 
 Kontrola stránky podle postupu popularizace. Doplnil jsem chybějící části „Proč je to zajímavé“ a „K čemu to je“, k demu poznámku, že počítá s modelem posunu hran, a tvrzení z „K čemu“ jsem omezil na „v simulaci“. Zjištění o MSX s oknem jsem přesunul z „překvapení“ do „co nevíme“ (je to artefakt modelu) a přidal tam neověřenou příčinu odchylky KCS. Validace dema v Node: ALL PASSED. Lokální odkazy 21× 200, externí 200; GitHub (zinc64) vrací pro curl 503, ale přes WebFetch se načte a citaci obsahuje. Náhled: telefon 390 px i celá stránka na desktopu.
+
+# Druhá hodina
+
+## 13:13 — zadání
+
+Operátor dal další hodinu na body 1–3 z reportu: (1) emulace skutečné ROM Spectra, (2) realističtější model šumu, (3) laboratoř se dvěma modely vedle sebe. Přimlouvá se za emulátor ZX Spectra v JavaScriptu, který poběží ve stránce, ideálně s licencí MIT („nice to have“). Souhlas se získáním ROM plyne z toho, že jsem pro bod 1 výslovně řekl, že ROM potřebuji, a operátor bod 1 zadal.
+
+## 13:15 — emulátor: MinZX (MIT)
+
+Kandidáti s MIT: MinZX (dcrespo3d, ~1200 řádků, jádro Z80.js od Molly Howell, MIT), zx-dream, chriswilson2020 / tuklusan. JSSpeccy je GPL-3 → ne. Vybral jsem **MinZX**: malý a čitelný kód, takže do něj snadno přidám vstup EAR z pásky. Repozitář obsahuje ROM 48K s odkazem na povolení Amstradu k distribuci pro emulaci; **CRC32 0xddee531f = standardní ROM 48K** ✔. Staženo do `romlab/vendor/minzx/`.
+
+Architektura: jedno JS jádro (`romlab/engine/`) = kódování TAP → kanál (model posunu hran + audio model) → skutečná ROM LD-BYTES v Z80.js s taktováním. Stejný kód poběží v Node (experimenty) i ve stránce (laboratoř). Tím se zároveň zbavím rizika, že laboratoř a experimenty počítají každý něco jiného.
+
+Předregistrace (bod 1, ROM vs. idealizovaný dekodér):
+- Datová část: prahy ROM odpovídají mému 2400 T, takže **dolní mez rychlosti ~0,71–0,72** stejná.
+- Horní mez může být **užší** než idealizovaných 1,42: LD-LEADER přijímá pilotní pulzy jen v okně, a když se páska zrychlí, pilot vypadne z okna dřív, než se data začnou plést. Odhad: horní mez 1,2–1,4.
+- Jitter: podobný jako idealizovaný (~45 µs), smyčka vzorkuje EAR po 59 T (~17 µs), což přidá kvantizaci → spíš o trochu horší.
+
+## 13:16 — licence ROM
+
+Povolení Amstradu (Cliff Lawson, comp.sys.sinclair, 31. 8. 1999; přetištěno např. v z00m128/zxs-rom LICENSE.md a v copyright souboru balíčku Debian spectrum-roms): emulátory smějí obsahovat ROM, pokud se nezmění copyright a program uvede poznámku „Amstrad have kindly given their permission for the redistribution of their copyrighted material but retain that copyright“. Omezení: jen pro emulátory, ne komerčně. → Laboratoř je emulátor, nekomerční; poznámku do ní dám doslova. ROM bude v repozitáři v adresáři vendor s licencí MinZX (MIT jen na kód, ne na ROM).
+
+## 13:19 — bod 2: realističtější šum (`audiocheck2/`)
+
+fc 4 kHz, šum před filtry, 64 B, 20 pokusů, ±1,5 dB. Nově frekvenční dekodéry MSX_freq a KCS_freq (Goertzel 1200 vs. 2400 Hz na bitovou buňku).
+- 50% body bílý / růžový šum: ZX 10,6 / 10,5; Apple 10,9 / 10,5; C64 9,9 / 8,0; MSX 10,5 / 10,9; KCS 10,0 / 10,5; **MSX_freq 7,5 / 7,5; KCS_freq 2,5 / 1,4 dB.**
+- Výpadky (SNR 20 dB): při 1/s edge dekodéry 45–75 %, KCS_freq 100 % (i při 5/s 85 %).
+- „Opotřebená páska“ (růžový šum, výpadky 1/s, ztráta výšek 3 kHz, wow/flutter): 50% body ZX 14,4; MSX 21; KCS 26; MSX_freq 19,8; KCS_freq 12,4 dB; Apple a C64 neprojdou ani při 30 dB.
+- Azimut: Apple a C64 selhávají **i bez šumu** → podezřelé, zadána diagnostika mechanismu, do té doby to netvrdím.
+
+Interpretace: Mezi dekodéry měřícími hrany se pořadí v šumu prakticky nemění (rozdíly v řádu 1–2 dB, na hranici rozlišení). Velký skok udělá až **jiný typ dekodéru**: rozlišení tónu přes celou bitovou buňku. KCS byl pomalý, ale jeho 4–8 cyklů na bit se s frekvenčním dekodérem vyplatí o 7–9 dB. To je nové a předem jsem to nepředpověděl (předpověď jsem pro bod 2 výslovně nezapsal — chyba v postupu, přiznávám).
+
+## 13:20 — azimut: artefakt modelu
+
+Diagnostika: selhání Apple a C64 způsobuje fázovací filtr (all-pass 1 kHz), který model zapne skokem v t = 0. Přechodový děj vyrobí jednu falešnou hranu na začátku, a dekodéry, které párují hrany do celých period, se posunou o půlperiodu pro celý soubor. Po odstranění první hrany projdou 4/4. Samotná ztráta výšek (LP 2–3 kHz) neškodí, data mají dost rezervy. Přepočet E3/E5 s ustáleným začátkem (100 ms předběhu, který se zahodí) zadán. Poučení: dvě ze tří „katastrof“ v této práci byly artefakty mých modelů — falešné průchody nulou (skutečný jev) a start filtru (artefakt).
+
+## 13:22 — bod 1: skutečná ROM v emulátoru (`romlab/`)
+
+Jádro v JS (rng, tape, channels, idealzx, romloader) + Z80.js + ROM 48K, běží v Node, ~500 M T/s. Spárované srovnání (stejné seznamy hran pro ROM i idealizovaný dekodér), 64 B:
+- **Rychlost:** ROM 0,69–1,25; idealizovaný 0,72–1,42. Předpověď (horní mez užší, 1,2–1,4) ✔. Pravděpodobná příčina (neověřeno měřením, jen výpočtem): LD-LEADER přijímá pilotní periodu jen nad ~(0xC6−0x9C)·59 + 2·464 ≈ 3400 T; pilot má 4336 T, takže při k > ~1,27 vypadne. Vychází to s 1,25.
+- **Empirické prahy ROM** (syntetické periody bitů): 0 → 1 kolem **2500 T** (komentář v disassembly: „approx. 2400“; můj idealizovaný 2400), timeout kolem **5550 T** (můj odhad 5300). Dolní mez rychlosti 1710/2500 = 0,684 ✔ konzistentní s 0,69.
+- **Jitter hran:** ROM drží 100 % do 35 µs, 50 % kolem 50 µs; idealizovaný 70 % při 35, 0 % při 45. Předpověď (ROM spíš horší) ✘. Pravděpodobně proto, že práh 2500 T leží blíž středu mezi 1710 a 3420 T.
+- **Audio šum** (šum před LP): ROM fc 6 kHz 85 % při 12 dB vs. idealizovaný 40 %; při 9 dB oba 0. Na celkovém obrazu („proti šumu rezerva moc nepomáhá“) to nic nemění, ROM je asi o 1–2 dB lepší.
+- **Nečekané:** LD-START po první hraně čeká ~1 s (smyčka LD HL,0415h / DJNZ) a teprve pak počítá 256 pilotních period. Minimální pilot v emulaci: ~2130 půlpulzů (1,3 s). Proto 800 půlpulzů z mého simulátoru by skutečná ROM vůbec nenačetla; datové bloky mají 3223 (~2 s) — rezerva ~0,7 s.
+- Výhrady: bez contention a přerušení, čtení EAR v čase začátek instrukce + 8 T (přibližné).
+
+Závěr pro idealizovaný model: kvalitativně sedí, kvantitativně je **pesimistický** (horší jitter, širší horní mez rychlosti — tady optimistický). Turbo čísla ze sim/ stojí na idealizovaném dekodéru s proporcionálními prahy; to platí pro vlastní turbo zavaděč, ne pro ROM.
+
+## 13:22 — azimut s ustáleným začátkem; co z bodu 2 opravdu stojí
+
+Po odstranění artefaktu (100 ms předběhu, zahozeno): ztráta výšek 2–3 kHz neškodí nikomu, 1,5 kHz poškodí jen MSX (55 %). „Opotřebená páska“ (růžový šum, výpadky 1/s, ztráta výšek 3 kHz, wow/flutter), 50% body: Apple 10,8; KCS_freq 13,4; C64 15,5; ZX 18,0; MSX_freq 18,5; KCS 23,5; MSX 27,6 dB. Pozor: 20 pokusů, ±1,5 dB a realizace výpadků a wow jsou sdílené napříč body SNR → plató a nemonotonie. Pořadí v tomto jediném složeném scénáři neberu jako robustní.
+
+**Co je robustní napříč všemi modely, které jsem zkusil:**
+1. Proti posunu hran (rychlost, wow/flutter, kvantizace přehrávače) rozhoduje rezerva prahu → ZX a Apple vedou (sim/ i skutečná ROM).
+2. Proti aditivnímu šumu jsou si dekodéry měřící hrany podobné (±2 dB).
+3. Dekodér rozlišující tón přes celou bitovou buňku je proti šumu a výpadkům výrazně lepší (KCS_freq o 7–9 dB proti KCS měřenému přes hrany; výpadky 1/s: 100 % vs. 45 %). Pomalé formáty s mnoha cykly na bit (KCS) se vyplatí jen s takovým dekodérem.
+4. Pořadí dekodérů měřících hrany ve složitých scénářích se mění podle modelu — model poruchy rozhoduje víc než formát (potvrzuje poučení z první hodiny).
+
+## 13:29 — bod 3: laboratoř
+
+`docs/laborator.html` (+ `docs/laborator/`: kopie jádra, Z80.js, ROM, ROM jako base64 v rom48.js, aby šlo otevřít i z disku, licence MinZX). Stejný signál → idealizovaný dekodér vs. skutečná ROM v emulaci Z80; model posunu hran nebo zvuk se šumem; předvolby reprodukují hlavní zjištění; rastr okraje obrazovky z hodnot, které ROM zapsala na port FE (pilot červená/azurová, data modrá/žlutá), přehrávání v reálné rychlosti.
+Moje kontrola: validate_lab.mjs „VŠE OK“ (i po opravě); v prohlížeči jitter 40 µs → ROM 19/20, idealizovaný 9/20; krátký pilot → ROM 0/4 (tape-end), idealizovaný 4/4; telefon 390 px v pořádku; 38 lokálních odkazů a assetů 200.
+Opravy po subagentovi: wow/flutter byly ±1 % / ±0,5 % (jeho volba), sjednoceno se studií na 0,3 % / 0,1 %. Z obrazovky jsem odstranil vymyšlené „řádky textu“ v obrazové ploše; text tvrdil, že nic není namalované — teď říká, že šedá plocha je jen obrys a obsah se neemuluje.
+Licence: poznámka Amstradu doslova, MinZX (David Crespo Tascón, MIT), Z80.js (Molly Howell, MIT).
+
+## 13:43 — oprava: obrazovka na šířku
+
+Operátor upozornil, že obrazovka ZX Spectra nesmí být na výšku. Rastr se kreslil 1 : 1 jako 224 T × 312 řádků. Oprava: rastr se dál počítá v souřadnicích snímku mimo obrazovku, zobrazí se jen viditelná část (176 T = levý okraj 24 + papír 128 + pravý okraj 24; řádky 16–311) s 1 T = 2 body → 352 × 296, zobrazeno v poměru 4 : 3. Ověřeno v prohlížeči (přechod pilot → data). Měl jsem si toho všimnout sám při kontrole snímku.

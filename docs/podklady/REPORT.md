@@ -51,3 +51,45 @@ Otázky:
 2. **Měření na hardwaru.** ESP32 + firmware + skutečné ZX Spectrum (nebo aspoň logický analyzátor na GPIO), ověřit 50ns přesnost a nahrát demo program. Pak zkusit turbo s vlastním loaderem a najít reálnou hranici místo simulované.
 3. **Dotáhnout audio model.** První verze proběhla a pořadí změnila. Dál bych přidal růžový šum, výpadky (dropouty), azimut/fázové zkreslení a frekvenční dekodéry pro MSX/KCS, jaké měl skutečný hardware. A zjistit, jestli adaptivní hystereze nebo filtr před komparátorem (na straně ESP32 jako *nahrávače*) dají ZX/Apple zpět výhodu.
 4. **Dotáhnout hledání optima.** První verze proběhla (viz výše), ale optimum leží na okraji mřížky. Rozšířil bych prostor o r > 3, adaptivní prahy a víc než dva symboly (jako má C64) a odvodil strop propustnosti pro kazetu s jednoduchým dekodérem.
+
+
+---
+
+# Druhá hodina (13:13–14:13): body 1–3 z „další hodiny“
+
+## Co vzniklo
+
+| Část | Kde | Stav |
+|---|---|---|
+| JS jádro: kódování TAP, model posunu hran, zvukový model, idealizovaný dekodér ZX, **skutečná ROM 48K v emulátoru Z80** | `romlab/engine/` | běží v Node (~500 M T-stavů/s) i v prohlížeči |
+| Emulátor | `romlab/vendor/minzx/` | MinZX (MIT), jádro Z80.js (Molly Howell, MIT), ROM 48K CRC32 0xddee531f, distribuce podle povolení Amstradu (jen pro emulaci, s povinnou poznámkou) |
+| Srovnání ROM a idealizovaného dekodéru | `romlab/run_rom_experiments.mjs`, `results_rom.json` | spárované vstupy |
+| Rozšířené modely šumu + tónové dekodéry | `audiocheck2/` | včetně rozboru artefaktu azimutu |
+| Laboratoř | `docs/laborator.html` | viz níže |
+
+## Výsledky
+
+**1. Skutečná ROM.**
+- **Rychlost pásky:** ROM snese 0,69–1,25, idealizovaný dekodér 0,72–1,42. Horní mez je nejspíš dána oknem pilotního tónu. To jsem jen spočítal z konstant ROM, neměřil.
+- **Šum hran:** ROM je *odolnější*, při jitteru 40 µs projde 85 % pokusů proti 20 %. Předpověď ✘.
+- **Prahy změřené v emulaci:** přechod z nuly na jedničku kolem 2500 T (disassembly uvádí „approx. 2400“), timeout kolem 5550 T.
+- **Nové zjištění:** ROM po první hraně asi 1 s čeká a pak teprve počítá pilot. Pilot proto musí mít aspoň ~2130 půlpulzů, takže krátký pilot z mého simulátoru by skutečné Spectrum nenačetlo.
+- **Ukázka z firmwaru:** demo TAP pro ESP32 se v emulaci nahrál.
+
+**2. Šum.**
+- **Tónové dekodéry:** dekodér rozlišující tón přes celou bitovou buňku je proti šumu a výpadkům výrazně lepší. KCS s ním snese o 7,5–9 dB víc šumu a při výpadcích 1× za sekundu projde 100 % pokusů, s dekodérem přes hrany jen 45 %.
+- **Dekodéry měřící hrany** jsou si v šumu podobné (±2 dB).
+- **Artefakt azimutu:** selhání Apple II a C64 při šikmé hlavě byl artefakt mého modelu. Fázovací filtr zapnutý skokem na začátku vyrobil jednu falešnou hranu. Po opravě oba formáty prošly.
+- **Složený scénář:** v jediném scénáři „opotřebovaná páska“ vyšel nejlépe Apple II. Výsledek je ale nestabilní, proto ho neberu jako obecný.
+
+**3. Laboratoř.** Viz `docs/laborator.html` a konec deníku.
+
+## Revidované závěry (robustní napříč modely)
+1. Proti posunu hran (rychlost, wow/flutter, vzorkování přehrávače) rozhoduje rezerva prahu. Potvrzuje to i skutečná ROM.
+2. Proti aditivnímu šumu rezerva nepomáhá. Dekodéry měřící hrany jsou si podobné, výrazně pomůže až tónový dekodér.
+3. Pořadí formátů ve složitých scénářích závisí na modelu poruchy víc než na formátu.
+
+## Co nefungovalo
+- **Předpovědi:** u bodu 2 jsem je předem nezapsal, to je chyba v postupu. U bodu 1 nevyšla předpověď pro šum hran.
+- **Dva artefakty mých modelů:** falešná hrana při startu filtru a příliš krátký pilot pro skutečnou ROM. Oba jsem našel a opravil, ale ukazují, jak snadno se simulace mýlí.
+- **Emulace bez contention a přerušení:** naměřené prahy proto mají nejistotu desítek T.

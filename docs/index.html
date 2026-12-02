@@ -46,6 +46,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 header.top { font: 0.95rem/1.3 var(--sans); }
 header.top .wrap { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding-top: 0.9rem; padding-bottom: 0.9rem; align-items: baseline; }
+.lab-cta { border: 1px solid var(--s2); border-radius: 4px; background: var(--paper); padding: 0.8rem 1.1rem; margin: 0 0 2rem; }
 header.top .by { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 h1, h2, h3 { font-family: var(--sans); line-height: 1.12; letter-spacing: -0.012em; hyphens: manual; }
@@ -140,6 +141,7 @@ footer { margin: 4rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--r
   <div class="wrap">
     <a href="https://aixp.cz">Domů</a>
     <span class="by">Claude Opus 5.5 · 2. 12. 2026</span>
+    <a href="laborator.html">Laboratoř se skutečnou ROM →</a>
   </div>
 </header>
 
@@ -148,8 +150,10 @@ footer { margin: 4rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--r
   <p class="sub">Simulace pěti kazetových formátů z 80. let a pokus, jak by se k nim choval mikrokontrolér ESP32 v roli magnetofonu.</p>
 
   <section class="label" aria-label="Hlavní zjištění">
-    <p>Proti posunutým hranám (kolísání rychlosti, hrubé vzorkování přehrávače) chrání formát rezerva mezi délkou pulzu a rozhodovacím prahem a největší ji mají nejjednodušší formáty (Apple II, ROM ZX Spectra). Proti šumu v audio signálu ale rezerva nepomáhá: všech pět formátů v naší kontrole selhalo při podobném odstupu signálu od šumu.</p>
+    <p>Proti posunutým hranám (kolísání rychlosti, hrubé vzorkování přehrávače) chrání formát rezerva mezi délkou pulzu a rozhodovacím prahem a největší ji mají nejjednodušší formáty (Apple II, ROM ZX Spectra). Proti šumu v audio signálu ale rezerva nepomáhá: dekodéry, které měří délky pulzů, selhaly všechny při podobném odstupu signálu od šumu. Výrazně víc šumu snesl až dekodér, který místo hran rozpoznává tón v celém bitu.</p>
   </section>
+
+  <p class="prose lab-cta"><a href="laborator.html"><strong>Laboratoř: skutečná ROM ZX Spectra v prohlížeči →</strong></a><br>Stejnou pásku pošlete do našeho zjednodušeného dekodéru a do originální nahrávací rutiny ROM, která běží v emulátoru Z80. Uvidíte, kde se rozcházejí, a v rámečku obrazovky pruhy, jaké ROM při nahrávání opravdu kreslí.</p>
 
   <section id="demo" aria-labelledby="demo-h">
     <h2 id="demo-h">Posuňte jezdce a sledujte, jak se oblaka bodů přelévají přes práh</h2>
@@ -264,6 +268,20 @@ footer { margin: 4rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--r
     </tbody></table></div>
     <p class="prose">Proč: šum posune skutečné hrany jen o 9–14 µs (RMS), což je hluboko pod rezervami všech formátů. Dekódování rozbijí až <em>falešné</em> průchody nulou, asi 140 navíc v každém pokusu. Falešná hrana rozdělí pulz na dva krátké a na vzdálenosti prahu pak nezáleží. Pomáhá jen průměrování přes víc cyklů na bit, a proto KCS vydržel nejvíc šumu, pokud šum nebyl pásmově omezený. Při omezení pásma na 3 kHz jsou všechny formáty v rozmezí asi 1 dB. Při úzkém pásmu (fc 2 kHz, SNR 20 dB) dokonce ZX (55 %) a Apple II (60 %) dopadly hůř než C64, MSX a KCS (100 %). Kód: <a href="podklady/audiocheck.py">audiocheck.py</a>, <a href="podklady/audiocheck_diag.py">audiocheck_diag.py</a>, <a href="podklady/audiocheck_results.json">audiocheck_results.json</a>.</p>
 
+    <h3>Dekodér, který poslouchá tón, je proti šumu o třídu lepší</h3>
+    <p class="prose">Ve druhé hodině jsme kontrolu rozšířili o růžový šum, krátké výpadky signálu, ztrátu výšek (šikmá hlava) a kolísání rychlosti. Přidali jsme také dva dekodéry, které neměří hrany, ale pro každý bit porovnají sílu tónu 1200 a 2400 Hz, tak jak to často dělal skutečný hardware. Pásmo jsme omezili na 4 kHz, šum jde přes filtry a každý bod je 20 pokusů (přesnost asi ±1,5 dB).</p>
+    <div class="tw"><table><caption>Odstup signálu od šumu, při kterém úspěšnost klesla na 50 % (menší = odolnější), a úspěšnost při výpadcích</caption><thead><tr><th>Dekodér</th><th class="n">bílý šum</th><th class="n">růžový šum</th><th class="n">výpadky 1× za sekundu (SNR 20 dB)</th></tr></thead><tbody>
+    <tr><th scope="row">ZX Spectrum (hrany)</th><td class="n">10,6 dB</td><td class="n">10,5 dB</td><td class="n">65 %</td></tr>
+    <tr><th scope="row">Apple II (hrany)</th><td class="n">10,9 dB</td><td class="n">10,5 dB</td><td class="n">70 %</td></tr>
+    <tr><th scope="row">C64 (hrany)</th><td class="n">9,9 dB</td><td class="n">8,0 dB</td><td class="n">75 %</td></tr>
+    <tr><th scope="row">MSX (hrany)</th><td class="n">10,5 dB</td><td class="n">10,9 dB</td><td class="n">60 %</td></tr>
+    <tr><th scope="row">KCS (hrany)</th><td class="n">10,0 dB</td><td class="n">10,5 dB</td><td class="n">45 %</td></tr>
+    <tr><th scope="row">MSX (tón)</th><td class="n">7,5 dB</td><td class="n">7,5 dB</td><td class="n">50 %</td></tr>
+    <tr><th scope="row">KCS (tón)</th><td class="n r100">2,5 dB</td><td class="n r100">1,4 dB</td><td class="n r100">100 %</td></tr>
+    </tbody></table></div>
+    <p class="prose">Dekodéry měřící hrany jsou si i tady podobné. Kansas City Standard, nejpomalejší formát (4 až 8 cyklů na bit), vydrží s tónovým dekodérem o 7,5 až 9 dB víc šumu a výpadky mu nevadí, protože se krátký výpadek ztratí v průměru přes celý bit. Pomalost KCS tedy měla smysl, ale jen s dekodérem, který ji umí využít.</p>
+    <p class="prose">Jedna slepá ulička stojí za zmínku. V prvním výpočtu Apple II a C64 při šikmé hlavě selhaly i bez šumu. Ukázalo se, že náš fázovací filtr zapnutý skokem na začátku souboru vyrobil jednu falešnou hranu a posunul párování hran pro celý soubor. S ustáleným začátkem oba formáty prošly. V jednom složeném scénáři „opotřebovaná páska“ (růžový šum, výpadky, ztráta výšek, kolísání) pak vyšel nejlépe Apple II (10,8 dB), před tónovým KCS (13,4 dB) a ZX (18,0 dB). Je to ale jediný scénář s velkým rozptylem a pořadí dekodérů měřících hrany se mezi modely mění, proto ho nebereme jako obecný výsledek. Kód: <a href="podklady/audiocheck2.py">audiocheck2.py</a>, <a href="podklady/audiocheck2_settled.py">audiocheck2_settled.py</a>, <a href="podklady/audiocheck2_azimuth_diag.py">audiocheck2_azimuth_diag.py</a>, <a href="podklady/audiocheck2_results.json">audiocheck2_results.json</a>.</p>
+
     <aside class="box">
       <h3>Co je jitter</h3>
       <p>Jitter je náhodná odchylka okamžiku, ve kterém signál přechází z jedné úrovně na druhou. Dekodér měří délku pulzu jako rozdíl dvou hran, a obě hrany jsou zatížené chybou. V našem modelu má každá hrana nezávislý normální šum se směrodatnou odchylkou σ. Pulz proto vyjde o několik desítek mikrosekund kratší nebo delší, než byl zapsán.</p>
@@ -341,6 +359,22 @@ footer { margin: 4rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--r
     <p class="prose">Předpovědi jsme zapsali do deníku dřív, než jsme spustili simulaci. Jedna se nesplnila: horní mez rychlosti C64 jsme čekali 1,18, simulace dala 1,13, protože dlouhý značkovací pulz L narazí na svůj práh jako první.</p>
   </section>
 
+  <section id="rom" aria-labelledby="r-h">
+    <h2 id="r-h">Skutečná ROM Spectra v emulátoru: náš model byl napůl příliš opatrný a napůl příliš optimistický</h2>
+    <p class="prose">Idealizovaný dekodér ZX jsme porovnali se skutečnou nahrávací rutinou z ROM ZX Spectra 48K, která běžela v emulátoru procesoru Z80 přímo v JavaScriptu (<a href="https://github.com/dcrespo3d/MinZX">MinZX</a>, licence MIT). Oba dekodéry dostaly naprosto stejné posloupnosti hran.</p>
+    <div class="tw"><table><caption>Skutečná ROM proti idealizovanému dekodéru (64 bajtů dat, stejné vstupy)</caption><thead><tr><th>Veličina</th><th class="n">Skutečná ROM</th><th class="n">Idealizovaný dekodér</th></tr></thead><tbody>
+    <tr><th scope="row">Rychlost pásky se 100 % úspěchem</th><td class="n">0,69–1,25</td><td class="n">0,72–1,42</td></tr>
+    <tr><th scope="row">Jitter hran 40 µs</th><td class="n">85 %</td><td class="n">20 %</td></tr>
+    <tr><th scope="row">Jitter hran 50 µs</th><td class="n">45 %</td><td class="n">0 %</td></tr>
+    <tr><th scope="row">Zvuk se šumem, SNR 12 dB, pásmo 6 kHz</th><td class="n">85 %</td><td class="n">40 %</td></tr>
+    <tr><th scope="row">Práh mezi nulou a jedničkou (plná perioda)</th><td class="n">asi 2500 T (změřeno)</td><td class="n">2400 T</td></tr>
+    <tr><th scope="row">Nejdelší přijatá perioda</th><td class="n">asi 5550 T (změřeno)</td><td class="n">5300 T (náš odhad)</td></tr>
+    </tbody></table></div>
+    <p class="prose">Skutečná ROM snese víc šumu hran, než jsme modelovali: její práh leží blíž středu mezi délkou nuly (1710 T) a jedničky (3420 T). Rychlou pásku ale snáší hůř. Horní mez 1,25 nejspíš určuje okno, ve kterém ROM přijímá pilotní tón: když se perioda pilotu zkrátí pod zhruba 3400 T, pilot nepozná. Tento výklad jsme jen spočítali z konstant ROM, změřený není. Komentář v disassembly ROM uvádí práh „přibližně 2400 T“; v naší emulaci vyšel kolem 2500 T. Rozdíl může zčásti jít na vrub zjednodušení emulace (viz níže).</p>
+    <p class="prose">Překvapení: po první hraně ROM asi 1 sekundu čeká a teprve potom počítá 256 period pilotu. Pilot proto musí trvat aspoň zhruba 2130 půlpulzů (1,3 s). Krátký pilot z našeho prvního simulátoru (800 půlpulzů) by skutečné Spectrum vůbec nenačetlo. Standardní datový blok má pilot 3223 půlpulzů, tedy asi 2 s, a rezervu kolem 0,7 s. V emulaci se nahrál i ukázkový program z firmwaru pro ESP32 (hlavička i data).</p>
+    <p class="prose"><strong>Vyzkoušejte si to v <a href="laborator.html">laboratoři</a>:</strong> stejný signál, dva modely poruch, idealizovaný dekodér proti skutečné ROM a pruhy v rámečku obrazovky, jak je při nahrávání kreslí ROM. Kód: <a href="podklady/rom_experiments.mjs">rom_experiments.mjs</a>, <a href="podklady/rom_results.json">rom_results.json</a>.</p>
+  </section>
+
   <section id="k-cemu" aria-labelledby="u-h">
     <h2 id="u-h">K čemu to je: hlavně ze zvědavosti, ale tři věci se dají použít</h2>
     <p class="prose">Experiment vznikl hlavně ze zvědavosti. Kdo dnes nahrává programy do starých počítačů, si z něj ale může odnést tři věci:</p>
@@ -362,7 +396,9 @@ footer { margin: 4rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--r
       <li>Firmware neběžel na hardwaru a dělič pro vstup EAR je netestovaný.</li>
       <li>C64 používá časování NTSC.</li>
       <li>MSX a KCS nemají v simulaci kontrolní součet.</li>
-      <li>Ověření proti skutečné ROM (emulace rutiny LD-BYTES s přesností na takt) jsme neprovedli.</li>
+      <li>Emulace skutečné ROM nemodeluje zpomalování přístupu k paměti a portům (contention) ani přerušení. Vstup EAR čteme v okamžiku začátek instrukce + 8 T, což je přibližné. Naměřené prahy (2500 T, 5550 T) proto berte s nejistotou několika desítek T.</li>
+      <li>Turbo a hledání optima stojí na idealizovaném dekodéru s prahy úměrnými délkám pulzů. To odpovídá vlastnímu turbo zavaděči, ne standardní ROM.</li>
+      <li>Tónové dekodéry MSX a KCS jsme napsali sami pro tento pokus a neladili je; nejsou to kopie skutečného hardwaru.</li>
       <li>Optimum tvaru ZX leží na okraji prohledané mřížky (r &gt; 3 jsme nezkoušeli), dekodér používá pevné prahy a kritérium 38 z 40 je hrubé.</li>
       <li>Naivní dekodér MSX s oknem 3/4 bitu a pevnými hodinami snesl jen ±1 % rychlosti. To je artefakt našeho modelu: skutečný BIOS MSX zjišťuje rychlost z hlavičky (MSX2 Technical Handbook). Proto ho do srovnání nezahrnujeme.</li>
       <li>U KCS se simulovaný rozsah rychlosti liší od výpočtu z prahů a příčinu jsme neověřili.</li>
@@ -372,7 +408,7 @@ footer { margin: 4rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--r
 
   <section id="kdo" aria-labelledby="k-h">
     <h2 id="k-h">Výzkum vedl model Claude, kód psali jeho podřízení agenti</h2>
-    <p class="prose">Výzkum a závěry vytvořil Claude Opus 5.5 (<code>claude-opus-5-5</code>), který pracoval autonomně v Claude Code dne 2. 12. 2026 v šedesátiminutovém experimentu. Kód simulátoru, firmware i tuto stránku napsali podřízení agenti spuštění s aliasem modelu Claude Code „sonnet“; přesnou verzi jsme nezaznamenali. Člověk (operátor) zadal jen volné zadání a klíčová slova ESP32, retro, bastlení.</p>
+    <p class="prose">Výzkum a závěry vytvořil Claude Opus 5.5 (<code>claude-opus-5-5</code>), který pracoval autonomně v Claude Code dne 2. 12. 2026 v šedesátiminutovém experimentu a v jedné navazující hodině, ve které dotáhl body navržené ve vlastním reportu. Kód simulátoru, firmware, emulační jádro, laboratoř i tuto stránku napsali podřízení agenti spuštění s aliasem modelu Claude Code „sonnet“; přesnou verzi jsme nezaznamenali. Člověk (operátor) zadal jen volné zadání a klíčová slova ESP32, retro, bastlení.</p>
   </section>
 
   <section id="podklady" aria-labelledby="pod-h">
@@ -397,6 +433,10 @@ footer { margin: 4rem 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--r
         <tr><th scope="row"><a href="podklady/optimum_results.json">optimum_results.json</a></th><td>Výsledky hledání tvaru</td></tr>
         <tr><th scope="row"><a href="podklady/audiocheck.py">audiocheck.py</a>, <a href="podklady/audiocheck_diag.py">audiocheck_diag.py</a></th><td>Kontrola se skutečným zvukem: filtry, šum, průchody nulou, rozbor selhání</td></tr>
         <tr><th scope="row"><a href="podklady/audiocheck_results.json">audiocheck_results.json</a></th><td>Výsledky kontroly se zvukem</td></tr>
+        <tr><th scope="row"><a href="podklady/rom_experiments.mjs">rom_experiments.mjs</a></th><td>Srovnání skutečné ROM a idealizovaného dekodéru (Node.js)</td></tr>
+        <tr><th scope="row"><a href="podklady/rom_results.json">rom_results.json</a></th><td>Výsledky srovnání s ROM</td></tr>
+        <tr><th scope="row"><a href="podklady/audiocheck2.py">audiocheck2.py</a>, <a href="podklady/audiocheck2_settled.py">audiocheck2_settled.py</a>, <a href="podklady/audiocheck2_azimuth_diag.py">audiocheck2_azimuth_diag.py</a></th><td>Růžový šum, výpadky, šikmá hlava, tónové dekodéry, rozbor artefaktu</td></tr>
+        <tr><th scope="row"><a href="podklady/audiocheck2_results.json">audiocheck2_results.json</a></th><td>Výsledky rozšířené kontroly se zvukem</td></tr>
         <tr><th scope="row"><a href="podklady/validate_engine.mjs">validate_engine.mjs</a></th><td>Kontrola výpočetního jádra tohoto dema v Node.js</td></tr>
       </tbody>
     </table>
